@@ -1,7 +1,7 @@
 #!/bin/bash
-# tebiki スキル インストーラー
+# tejun スキル インストーラー
 # Usage: bash install.sh <NOTION_TOKEN>
-# 例: bash <(curl -fsSL https://raw.githubusercontent.com/jun-DigiMan/tebiki/main/install.sh) ntn_xxx...
+# 例: bash <(curl -fsSL https://raw.githubusercontent.com/jun-DigiMan/tejun/main/install.sh) ntn_xxx...
 # DigiMan 内部向け
 
 set -euo pipefail
@@ -13,10 +13,10 @@ if [ -z "$NOTION_TOKEN" ]; then
   exit 1
 fi
 
-SKILL_DIR="$HOME/.claude/skills/tebiki"
+SKILL_DIR="$HOME/.claude/skills/tejun"
 SETTINGS_FILE="$HOME/.claude/settings.json"
 
-echo "🚀 tebiki スキルをインストール中..."
+echo "🚀 tejun スキルをインストール中..."
 
 # ── 1. スキルディレクトリ作成 ──────────────────────────────
 mkdir -p "$SKILL_DIR/scripts"
@@ -24,14 +24,14 @@ mkdir -p "$SKILL_DIR/scripts"
 # ── 2. SKILL.md を配置 ────────────────────────────────────
 cat > "$SKILL_DIR/SKILL.md" << 'SKILL_EOF'
 ---
-name: tebiki
+name: tejun
 description: 社内向け手順書をスクリーンショット付きでNotionに作成するスキル。「手順書」「マニュアル」「手順」「ナレッジ」「wiki」「Wiki」という単語が含まれる依頼に使用する。ブラウザ操作の画面キャプチャを撮りながら、DigiMan|WikiDBに構造化された手順書ページを自動作成する。
 license: Internal use only - DigiMan
 compatibility: Designed for Claude Code. Requires Playwright MCP and Notion MCP. Requires NOTION_TOKEN env var.
 allowed-tools: mcp__playwright__browser_navigate mcp__playwright__browser_take_screenshot mcp__playwright__browser_snapshot mcp__claude_ai_Notion__notion-create-pages mcp__notion__API-post-page mcp__notion__API-patch-block-children Bash
 ---
 
-# 手順書作成スキル（tebiki）
+# 手順書作成スキル（tejun）
 
 ## このスキルでできること
 - ブラウザを操作しながら**スクリーンショットを自動撮影**
@@ -206,7 +206,7 @@ print("✅ NOTION_TOKEN を settings.json に登録しました")
 PYEOF
 
 echo ""
-echo "✅ tebiki スキルのインストールが完了しました！"
+echo "✅ tejun スキルのインストールが完了しました！"
 echo ""
 echo "使い方："
 echo "  Claude Code を開いてスクリーンショットを貼り付け、「手順書」と入力するだけ"

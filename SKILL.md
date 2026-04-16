@@ -1,12 +1,12 @@
 ---
-name: tebiki
+name: tejun
 description: 社内向け手順書をスクリーンショット付きでNotionに作成するスキル。「手順書」「マニュアル」「手順」「ナレッジ」「wiki」「Wiki」という単語が含まれる依頼に使用する。ブラウザ操作の画面キャプチャを撮りながら、DigiMan|WikiDBに構造化された手順書ページを自動作成する。
 license: Internal use only - DigiMan
 compatibility: Designed for Claude Code. Requires Playwright MCP and Notion MCP. Requires NOTION_TOKEN env var.
 allowed-tools: mcp__playwright__browser_navigate mcp__playwright__browser_take_screenshot mcp__playwright__browser_snapshot mcp__claude_ai_Notion__notion-create-pages mcp__notion__API-post-page mcp__notion__API-patch-block-children Bash
 ---
 
-# 手順書作成スキル（tebiki）
+# 手順書作成スキル（tejun）
 
 ## このスキルでできること
 - ブラウザを操作しながら**スクリーンショットを自動撮影**
@@ -29,7 +29,7 @@ allowed-tools: mcp__playwright__browser_navigate mcp__playwright__browser_take_s
    ```
 3. 保存後、`scripts/upload_image.sh` で各画像をNotionにアップロードしてfile_upload_idを取得する
    ```bash
-   SKILL_DIR=$(dirname "$(realpath ~/.claude/skills/tebiki/SKILL.md)")
+   SKILL_DIR=$(dirname "$(realpath ~/.claude/skills/tejun/SKILL.md)")
    FILE_ID=$(bash "$SKILL_DIR/scripts/upload_image.sh" "/Users/user/projects/screenshots/手順書タイトル/step01.png")
    ```
 4. 取得したfile_upload_idをステップごとに記録しておく（後でNotionページのimage blockに使用）
@@ -187,4 +187,4 @@ mkdir -p "/Users/user/projects/screenshots/手順書タイトル"
 - **スクリーンショット保存先**：`/Users/user/projects/screenshots/`
 
 ## キーワード
-手順書, マニュアル, スクリーンショット, tebiki, 操作手順, 社内マニュアル, Notion登録, 手引き, 手順, howto
+手順書, マニュアル, スクリーンショット, tejun, 操作手順, 社内マニュアル, Notion登録, 手引き, 手順, howto
